@@ -135,6 +135,13 @@ curl "http://localhost:8081/?id=1%20AND%201=1"
 | ANOMALY_OUTBOUND | `4` | Outbound anomaly score threshold |
 | BLOCKING_PARANOIA | `1` | CRS Paranoia Level for blocking |
 | CRS_ENABLE_TEST_MARKER | (unset) | Set to `1` to add the marker rule (`id:999999`) used by the CRS regression tests. See [Running the CRS regression tests](#running-the-crs-regression-tests) |
+| ALLOWED_METHODS | CRS default | Space-separated list of allowed HTTP methods, e.g. `GET HEAD POST OPTIONS`. Converted to the pipe format (`\|GET\| \|HEAD\|`) that CRS 4.31.0 and later expect |
+| ALLOWED_HTTP_VERSIONS | CRS default | Space-separated list of allowed HTTP versions, e.g. `HTTP/1.0 HTTP/1.1 HTTP/2 HTTP/2.0`. Converted like `ALLOWED_METHODS` |
+| ALLOWED_REQUEST_CONTENT_TYPE | CRS default | Allowed request Content-Types, e.g. `\|application/json\| \|text/xml\|` |
+| ALLOWED_REQUEST_CONTENT_TYPE_CHARSET | CRS default | Allowed request Content-Type charsets, e.g. `\|utf-8\| \|iso-8859-1\|` |
+| RESTRICTED_EXTENSIONS | CRS default | Forbidden file extensions, e.g. `.bak/ .sql/` |
+| RESTRICTED_HEADERS_BASIC | CRS default | Request headers that are always forbidden, e.g. `/proxy/ /if/`. `RESTRICTED_HEADERS` is accepted as an older name |
+| RESTRICTED_HEADERS_EXTENDED | CRS default | Request headers forbidden from paranoia level 2, e.g. `/accept-charset/` |
 
 ### Web Server Specific
 
@@ -241,10 +248,10 @@ The following configuration paths are shared across all variants:
 | Variable | Default | Description |
 | -------- | ------- | ----------- |
 | `CRS_VERSION` | `4.25.2` | OWASP CRS release version (LTS) |
-| `CADDY_VERSION` | `2.11.6` | Caddy Docker tag (caddy variant) |
+| `CADDY_VERSION` | `2.11.9` | Caddy Docker tag (caddy variant) |
 | `NGINX_VERSION` | `1.30.6` | nginx image version (nginx variant) |
 | `HTTPD_VERSION` | `2.4` | httpd image version (apache variant) |
-| `LIBCORAZA_VERSION` | `v1.8.0` | libcoraza release (nginx/apache variants) |
+| `LIBCORAZA_VERSION` | `v1.8.1` | libcoraza release (nginx/apache variants) |
 | `CORAZA_CADDY_VERSION` | `v2.6.2` | coraza-caddy release (caddy variant) |
 | `CORAZA_NGINX_VERSION` | `0.23.0` | coraza-nginx release (nginx variant) |
 | `CORAZA_APACHE_VERSION` | `0.22.0` | coraza-apache release (apache variant) |
